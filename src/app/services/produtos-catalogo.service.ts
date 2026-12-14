@@ -81,8 +81,6 @@ export class ProdutosCatalogoService {
   readonly produtos = this.repository.records.asReadonly();
   readonly loading = this.repository.loading.asReadonly();
   readonly error = this.repository.error.asReadonly();
-
-
   
 
   
@@ -163,7 +161,6 @@ async salvar(produto: Produto): Promise<Produto> {
 
   return this.inserir(produto);
 }
-
 
   excluir(id: string | number): Promise<void> {
     const produtoId = String(id);
