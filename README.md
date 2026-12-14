@@ -28,85 +28,34 @@ A aplicação grava registros nas coleções `erp_clientes`, `erp_produtos`, `er
 coleção `erp_sequences`, evitando colisões entre clientes simultâneos. 
 Aprovações no fluxo de trabalho (workflow) reservam o estoque de produtos e a conclusão de um pedido abate a quantidade reservada. 
 
-<<<<<<< HEAD
-The app writes records to `erp_clientes`, `erp_produtos`, `erp_pedidos`, `erp_itens_pedido`,
-`erp_workflow_pedidos`, and `erp_usuarios`. Numeric record IDs are allocated with transactions in
-`erp_sequences` to avoid collisions between concurrent clients. Workflow approvals reserve product
-stock, and order completion deducts the reserved quantity. Uploaded images go to Cloud Storage
-rather than Firestore. Passwords are handled only by Firebase Authentication and are never written
-to `erp_usuarios`; profile documents use the Firebase Auth UID as their document ID.
+Armazenamento e gerenciamento de dados
+O aplicativo grava registros nas coleções erp_clientes, erp_produtos, erp_pedidos, erp_itens_pedido, erp_workflow_pedidos e erp_usuarios.
 
-The order billing page is a review screen only. Fiscal issuance and marking an order as invoiced
-remain unavailable until a fiscal provider is configured.
+Os IDs numéricos dos registros são gerados por meio de transações na coleção erp_sequences, evitando conflitos entre clientes que realizam operações simultaneamente.
 
-Firestore rules allow the selected policy of authenticated ERP users sharing business data.
-Each user can access only their own profile document. Review the rules before deployment if the
-organization's access policy changes.
+As aprovações do fluxo de trabalho (workflow) reservam o estoque dos produtos, e a conclusão do pedido efetua a baixa da quantidade reservada.
 
-## Decisões técnicas e boas práticas
+As imagens enviadas são armazenadas no Cloud Storage, e não no Firestore.
 
-- **Componentes standalone e rotas lazy:** reduzem acoplamento e carregam cada tela sob demanda.
-- **Signals, RxJS e injeção de dependência:** mantêm a UI reativa e isolam serviços para facilitar testes.
-- **Firestore com transações:** gera IDs sem colisões em cadastros simultâneos; imagens ficam no Storage.
-- **HttpClient com `provideHttpClient(withFetch())`:** usa a integração HTTP do Angular e oferece suporte a SSR.
-- **IA como apoio:** sugestões são verificadas contra código e testes; IA pode errar e não substitui revisão humana.
+As senhas são gerenciadas exclusivamente pelo Firebase Authentication e nunca são gravadas na coleção erp_usuarios. Os documentos de perfil utilizam o UID do Firebase Authentication como identificador do documento.
+Faturamento de pedidos
+A página de faturamento dos pedidos funciona exclusivamente como uma tela de conferência e revisão.
 
-## Development server
+A emissão fiscal e a marcação de um pedido como faturado permanecem indisponíveis até que um provedor de serviços fiscais seja configurado.
+Regras de segurança do Firestore
+As regras do Firestore permitem a política selecionada, na qual os usuários autenticados do ERP compartilham os dados comerciais.
 
-To start a local development server, run:
+Cada usuário pode acessar somente seu próprio documento de perfil.
 
-```bash
-ng serve
-```
+Revise as regras antes da implantação caso a política de acesso da organização seja alterada.
+Decisões técnicas e boas práticas
+- Componentes standalone e rotas lazy: reduzem o acoplamento entre componentes e permitem carregar cada tela sob demanda.
+- Signals, RxJS e injeção de dependência: mantêm a interface do usuário reativa e isolam os serviços, facilitando a realização de testes.
+- Firestore com transações: gera IDs sem colisões em operações de cadastro simultâneas; as imagens são armazenadas no Storage.
+- HttpClient com provideHttpClient(withFetch()): utiliza a integração HTTP do Angular e oferece suporte ao SSR (renderização no lado do servidor).
+- IA como ferramenta de apoio: as sugestões são verificadas com base no código e nos testes. A inteligência artificial pode cometer erros e não substitui a revisão humana.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
 =======
 Imagens enviadas são armazenadas no Cloud Storage, e não no Firestore. As senhas são gerenciadas exclusivamente pelo Firebase Authentication
 e nunca são gravadas na coleção `erp_usuarios`; os documentos de perfil utilizam o UID do Firebase Auth como seu identificador de documento.
->>>>>>> 632495b (Revise README with updated project details and Firebase info)
+
