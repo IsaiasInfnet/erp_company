@@ -56,6 +56,7 @@ Decisões técnicas e boas práticas
 - IA como ferramenta de apoio: as sugestões são verificadas com base no código e nos testes. A inteligência artificial pode cometer erros e não substitui a revisão humana.
 
 =======
+
 Imagens enviadas são armazenadas no Cloud Storage, e não no Firestore. As senhas são gerenciadas exclusivamente pelo Firebase Authentication
 e nunca são gravadas na coleção `erp_usuarios`; os documentos de perfil utilizam o UID do Firebase Auth como seu identificador de documento.
 
